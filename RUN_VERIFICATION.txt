@@ -1,0 +1,11 @@
+Run verification (transcribed from the student's Posit Cloud console screenshot)
+Date: 2026-11-30
+Environment: R 4.6.2, Posit Cloud (x86_64-pc-linux-gnu)
+Group runner: Group02_Analysis.R
+Console: Numbers check: 17 of 17 reported values reproduced
+All 17 Match values: TRUE
+Part 4 RQ1 Current - Never under Beta(1,1): 30.0878356 percentage points (TRUE)
+Part 4 RQ2 Delta with unknown variance: 1.7940597 years (TRUE)
+Console: Done. Results are in /cloud/project/Group02_Zhanibek/results
+
+This records the actual run shown by the student; it is not a replacement for the generated CSV results. The supporting archive checker still reported two missing PDFs (group presentation and personal teamwork comments).

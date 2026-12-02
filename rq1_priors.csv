@@ -1,0 +1,7 @@
+"Prior","a","b","Role","Prior_mean","Prior_ESS"
+"Beta(1,1)",1,1,"main (uniform)",0.5,2
+"Beta(0.5,0.5)",0.5,0.5,"Jeffreys",0.5,1
+"Beta(2,2)",2,2,"weak, centred at 0.5",0.5,4
+"Beta(3,7)",3,7,"mild, prior mean 0.3",0.3,10
+"Beta(30,70)",30,70,"stress test, mean 0.3, ESS 100",0.3,100
+"Beta(60,40)",60,40,"stress test, mean 0.6, ESS 100",0.6,100

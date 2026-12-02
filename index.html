@@ -1,252 +1,32 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Zhanibek Ilyassov — Statistics and Data Science portfolio at SDU University.">
-<title>Zhanibek Ilyassov | Data Science Portfolio</title>
-<style>
-:root{--ink:#17211f;--muted:#5f6d68;--line:#dfe7e2;--bg:#f7faf8;--accent:#146b53;--accent2:#d6e9e1;--card:#fff;--dark:#10231d}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-header{position:sticky;top:0;z-index:5;background:rgba(247,250,248,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav{max-width:1120px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-weight:800;color:var(--ink);letter-spacing:-.4px}.navlinks{display:flex;gap:20px;flex-wrap:wrap}.navlinks a{font-size:13px;color:var(--muted);font-weight:600}
-main,footer{max-width:1120px;margin:auto;padding:0 24px}
-.hero{padding:82px 0 65px;display:grid;grid-template-columns:1.5fr .8fr;gap:56px;align-items:center}
-.kicker{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
-h1{font-size:clamp(44px,7vw,76px);line-height:1.02;letter-spacing:-3.6px;margin:16px 0 14px}
-h2{font-size:30px;line-height:1.2;letter-spacing:-1px;margin:8px 0 20px}
-h3{font-size:19px;line-height:1.3;margin:0 0 8px}
-p{color:var(--muted);margin:8px 0 16px;max-width:75ch}
-.lead{font-size:19px;color:#34443e;max-width:65ch}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border-radius:7px;border:1px solid var(--line);font-size:14px;font-weight:700}
-.btn.primary{background:var(--dark);color:#fff;border-color:var(--dark)}.btn.secondary{background:#fff;color:var(--ink)}
-.profile-card{background:var(--dark);color:#fff;border-radius:16px;padding:28px;box-shadow:0 18px 45px rgba(16,35,29,.12)}
-.initials{font-size:43px;font-weight:800;letter-spacing:-2px;color:#b7e2d1}
-.profile-card p{color:#c4d4ce;font-size:14px}
-.profile-row{border-top:1px solid rgba(255,255,255,.16);padding:13px 0;font-size:14px}
-.profile-row small{display:block;color:#a6c0b5;font-size:11px;text-transform:uppercase;letter-spacing:1px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
-.stat{padding:14px 15px;border:1px solid var(--line);border-radius:9px;background:#fff}
-.stat strong{display:block;font-size:22px;letter-spacing:-.6px}.stat span{font-size:12px;color:var(--muted)}
-section{padding:55px 0;border-top:1px solid var(--line)}
-.section-kicker{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-.section-intro{margin-top:-8px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.skill-group h3{font-size:15px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.tag{display:inline-block;background:#eef5f1;border:1px solid #dfebe4;color:#355b4c;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:600}
-.project-list{display:grid;gap:12px;margin-top:24px}
-.project-link{display:grid;grid-template-columns:46px 1fr auto;gap:15px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px 20px;color:var(--ink)}
-.project-link:hover{border-color:#9ebdaf;text-decoration:none;transform:translateY(-1px)}
-.num{font-size:12px;color:var(--accent);font-weight:800}.project-link p{font-size:13px;margin:2px 0 0}.arrow{font-size:21px;color:var(--accent)}
-.project{padding:28px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:22px}
-.project-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}
-.project-label{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent);font-weight:800}
-.project h3{font-size:25px;letter-spacing:-.6px}
-.project-meta{font-size:12px;color:var(--muted)}
-.project-body{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;margin-top:22px}
-.project-body h4{margin:20px 0 5px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--ink)}
-.project-body p{font-size:14px}
-.plot{margin:0}.plot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px;background:#fff}
-.plot figcaption{font-size:12px;color:var(--muted);padding-top:8px}
-.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:13px;font-weight:700}
-.links a{border-bottom:1px solid #a9c6b8;padding-bottom:2px}
-.note{font-size:12px;color:#68766f;background:#f3f7f4;border-left:3px solid #9bbfae;padding:11px 13px;border-radius:0 6px 6px 0;margin-top:14px}
-.team{font-size:13px;color:var(--muted);padding:12px 14px;background:#f8faf8;border:1px solid var(--line);border-radius:8px;margin-top:14px}
-.timeline{display:grid;gap:16px}.timeline-item{display:grid;grid-template-columns:160px 1fr;gap:18px;padding:17px 0;border-bottom:1px solid var(--line)}
-.timeline-item time{font-size:12px;color:var(--muted)}.timeline-item p{margin:4px 0;font-size:14px}
-.footer{padding:30px 0 50px;color:var(--muted);font-size:12px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;gap:28px;padding:55px 0 45px}.grid,.project-body{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline-item{grid-template-columns:1fr;gap:4px}.stats{grid-template-columns:repeat(3,1fr)}h1{letter-spacing:-2.2px}.project{padding:20px}.navlinks{gap:10px 14px}}
-@media(max-width:460px){main,footer{padding:0 17px}nav{padding:12px 17px}.navlinks a{font-size:12px}.skill-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.project-link{grid-template-columns:26px 1fr auto;padding:14px}.project h3{font-size:21px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project-link{transform:none}}
-</style>
-</head>
-<body>
-<header>
-  <nav aria-label="Main navigation">
-    <a class="brand" href="#home">ZI<span style="color:var(--accent)">.</span></a>
-    <div class="navlinks">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-    </div>
-  </nav>
-</header>
-<main>
-  <div class="hero" id="home">
-    <div>
-      <div class="kicker">Statistics · Data Science · Analytics</div>
-      <h1>Zhanibek<br>Ilyassov</h1>
-      <p class="lead">Statistics and Data Science student at SDU University, interested in statistical modelling, machine learning and evidence-based decision-making. I enjoy turning raw data into clear analysis, useful visualizations and reproducible results.</p>
-      <div class="actions">
-        <a class="btn primary" href="#projects">Explore projects ↓</a>
-        <a class="btn secondary" href="https://github.com/zhanibek-glitch" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><strong>3</strong><span>Selected projects</span></div>
-        <div class="stat"><strong>Python · R</strong><span>Core tools</span></div>
-        <div class="stat"><strong>2023–2027</strong><span>SDU University</span></div>
-      </div>
-    </div>
-    <aside class="profile-card">
-      <div class="initials">ZI.</div>
-      <p>Data Science Portfolio</p>
-      <div class="profile-row"><small>Education</small>SDU University</div>
-      <div class="profile-row"><small>Programme</small>Statistics and Data Science</div>
-      <div class="profile-row"><small>Location</small>Kazakhstan</div>
-      <div class="profile-row"><small>Focus</small>Statistical learning · Bayesian analysis · Data exploration</div>
-    </aside>
-  </div>
-
-  <section id="about">
-    <div class="section-kicker">01 / Profile</div>
-    <h2>About me</h2>
-    <p>I am studying Statistics and Data Science at SDU University. My academic work covers data collection, exploratory analysis, regression modelling and Bayesian inference, with an emphasis on explaining what the results mean and where their limitations lie.</p>
-    <p>I also have a software engineering background, which helps me approach analytical work with attention to code structure, reproducibility and practical implementation.</p>
-  </section>
-
-  <section id="skills">
-    <div class="section-kicker">02 / Toolkit</div>
-    <h2>Technical skills</h2>
-    <div class="skill-grid">
-      <div class="card skill-group"><h3>Programming & data</h3><div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">statsmodels</span></div></div>
-      <div class="card skill-group"><h3>Statistical modelling</h3><div class="tags"><span class="tag">Logistic Regression</span><span class="tag">Bayesian Inference</span><span class="tag">Beta-Binomial</span><span class="tag">Normal-Normal</span><span class="tag">Regularization</span></div></div>
-      <div class="card skill-group"><h3>Machine learning & evaluation</h3><div class="tags"><span class="tag">scikit-learn</span><span class="tag">Classification</span><span class="tag">Model Evaluation</span><span class="tag">Cross-validation concepts</span></div></div>
-      <div class="card skill-group"><h3>Data collection & visualization</h3><div class="tags"><span class="tag">BeautifulSoup</span><span class="tag">Requests</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">EDA</span></div></div>
-      <div class="card skill-group"><h3>Software engineering</h3><div class="tags"><span class="tag">Go</span><span class="tag">REST / gRPC</span><span class="tag">PostgreSQL</span><span class="tag">Kafka</span><span class="tag">Redis</span></div></div>
-      <div class="card skill-group"><h3>Cloud & delivery</h3><div class="tags"><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Git</span><span class="tag">Reproducible workflows</span></div></div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="section-kicker">03 / Experience</div>
-    <h2>Professional experience & academic highlights</h2>
-    <div class="timeline">
-      <div class="timeline-item">
-        <time>Oct 2025 – Nov 2026</time>
-        <div><h3>Software Engineer · Pin Up</h3><p>Developed Go microservices for payment and game-session flows. Worked with gRPC, Kafka, PostgreSQL, Redis, Docker and AWS EKS, including transaction consistency, performance optimization and production support.</p></div>
-      </div>
-      <div class="timeline-item">
-        <time>2023 – 2027</time>
-        <div><h3>Bachelor’s studies · SDU University</h3><p>Statistics and Data Science. Coursework and projects include data analysis, regression, classification and Bayesian modelling.</p></div>
-      </div>
-      <div class="timeline-item">
-        <time>Selected academic work</time>
-        <div><h3>Three end-to-end analysis projects</h3><p>Built a web-scraping and EDA workflow, evaluated logistic regression with regularization, and conducted Bayesian prior-sensitivity analysis for a clinical dataset.</p></div>
-      </div>
-    </div>
-    <p class="note">No external certifications were included because none were supplied for this portfolio version.</p>
-  </section>
-
-  <section id="projects">
-    <div class="section-kicker">04 / Selected work</div>
-    <h2>Projects</h2>
-    <p class="section-intro">Three projects showing different stages of analytical work: collecting data, fitting predictive models and evaluating Bayesian uncertainty.</p>
-    <div class="project-list">
-      <a class="project-link" href="#openlibrary"><span class="num">01</span><span><h3>OpenLibrary Fiction Books — Web Scraping & EDA</h3><p>Collected and explored 10,000 fiction-book records, then cleaned and engineered the analysis dataset.</p></span><span class="arrow">↗</span></a>
-      <a class="project-link" href="#fair-affairs"><span class="num">02</span><span><h3>Fair Affairs — Logistic Regression</h3><p>Compared two-feature and full classification models and examined L2 regularization.</p></span><span class="arrow">↗</span></a>
-      <a class="project-link" href="#bayesian-nsclc"><span class="num">03</span><span><h3>NSCLC — Bayesian Prior Sensitivity</h3><p>Tested how prior assumptions affect smoking-group proportions and age differences between histological subtypes.</p></span><span class="arrow">↗</span></a>
-    </div>
-
-    <article class="project" id="openlibrary">
-      <div class="project-head"><div><div class="project-label">Project 01 · SDS 105</div><h3>OpenLibrary Fiction Books — Web Scraping & EDA</h3><div class="project-meta">Python · Requests · BeautifulSoup · pandas · Matplotlib · Seaborn</div></div><div class="project-meta">Individual notebook</div></div>
-      <div class="project-body">
-        <div>
-          <h4>Question</h4>
-          <p>What patterns can be found in ratings, publication history, author representation and popularity indicators among fiction books returned by OpenLibrary’s rating-sorted search?</p>
-          <h4>Data</h4>
-          <p>Each row represents one fiction book. The notebook scraped 10,000 records from OpenLibrary and began with nine fields, including title, author, rating, rating count, first publication year, editions and “want to read” count. After removing 28 books without a publication year and cleaning the remaining fields, the analysis dataset contained 9,972 rows and 12 columns.</p>
-          <h4>Method</h4>
-          <p>Used Requests and BeautifulSoup to collect search-page data with randomized pauses, then used pandas for type conversion, missing-value handling, duplicate removal and outlier checks. Added book age, rating category and a combined popularity score; explored distributions, author counts and correlations.</p>
-          <h4>Main result</h4>
-          <p>The cleaned sample has an average rating of 4.24/5, and 2,915 books (29.2%) fall in the “Excellent” category (rating ≥ 4.5). Book age and rating have a weak negative correlation (−0.124), while “want to read” and rating count have a stronger positive correlation (0.605).</p>
-          <h4>What I learned</h4>
-          <p>I practised collecting data from paginated web results, turning messy fields into analysis-ready variables and communicating patterns with plots. Because the search results were sorted by rating, this sample should not be treated as representative of every fiction book in OpenLibrary.</p>
-          <div class="links">
-            <a href="https://github.com/zhanibek-glitch/algos-" target="_blank" rel="noopener">GitHub repository ↗</a>
-            <a href="https://colab.research.google.com/github/zhanibek-glitch/algos-/blob/main/SDS105_project_%E2%84%962.ipynb" target="_blank" rel="noopener">Open notebook in Colab ↗</a>
-            <a href="https://openlibrary.org/search?q=subject_key%3A%22fiction%22&sort=rating" target="_blank" rel="noopener">Data source ↗</a>
-          </div>
-          <p class="note">The notebook generates the CSV during scraping; a standalone data file is not currently stored in the public repository. The scraper depends on OpenLibrary’s current page structure and network access.</p>
-        </div>
-        <figure class="plot"><img src="assets/openlibrary_rating_categories.png" alt="Bar chart showing 2,291 Average, 4,766 Good and 2,915 Excellent books in the cleaned OpenLibrary sample."><figcaption>Key plot. Rating-category counts in the 9,972-book cleaned sample.</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="project" id="fair-affairs">
-      <div class="project-head"><div><div class="project-label">Project 02 · SDS 307 Homework 2</div><h3>Fair Affairs — Logistic Regression</h3><div class="project-meta">Python · statsmodels · scikit-learn · pandas · Matplotlib</div></div><div class="project-meta">Individual analysis</div></div>
-      <div class="project-body">
-        <div>
-          <h4>Question</h4>
-          <p>How well can relationship, demographic and occupation variables classify whether a respondent reported any extramarital affair in the 1974 survey?</p>
-          <h4>Data</h4>
-          <p>The Fair Affairs dataset contains 6,366 survey records. Each row represents one respondent. The binary target is 1 when the reported affairs measure is greater than zero and 0 otherwise. After removing 1,039 exact duplicate rows, 5,327 observations remained, with eight original predictors plus the binary target (nine original variables in total).</p>
-          <h4>Method</h4>
-          <p>Compared a simple logistic regression using marriage rating and years married with a full model using all eight predictors. Used a stratified 70/30 train-test split, standardized numeric features using training data only, one-hot encoded occupation categories and compared L2 regularization at C = 0.01, 1 and 100.</p>
-          <h4>Main result</h4>
-          <p>The full model reached 69.23% test accuracy, compared with a 62.04% majority-class baseline. Positive-class recall was 41.35%, so the model still missed many reported-affair cases. C = 100 had the highest observed accuracy (69.29%), only one more correct classification than C = 1; C = 1 was preferred as a smaller-coefficient compromise.</p>
-          <h4>What I learned</h4>
-          <p>Accuracy alone can hide weak detection of the less common class. I also learned to compare regularization strength and to describe observational results as associations rather than causal effects.</p>
-          <div class="links">
-            <a href="code/HW2_Ilyassov_Zhanibek.ipynb" download>Download notebook ↓</a>
-            <a href="code/HW2_Ilyassov_Zhanibek.py" download>Download Python script ↓</a>
-            <a href="https://www.statsmodels.org/stable/datasets/generated/fair.html" target="_blank" rel="noopener">Dataset documentation ↗</a>
-            <a href="https://github.com/statsmodels/statsmodels/blob/main/statsmodels/datasets/fair/fair.csv" target="_blank" rel="noopener">Public data file ↗</a>
-          </div>
-          <p class="note">The dataset is historical and self-reported. Exact duplicate removal is a conservative choice because the source has no respondent ID; identical rows could represent different people.</p>
-        </div>
-        <figure class="plot"><img src="assets/regression_confusion_matrix.png" alt="Confusion matrix for the full Fair Affairs logistic regression model: 856 true negatives, 136 false positives, 356 false negatives and 251 true positives."><figcaption>Key plot. Confusion matrix on the 1,599-observation test set (threshold 0.5).</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="project" id="bayesian-nsclc">
-      <div class="project-head"><div><div class="project-label">Project 03 · SDS 207 · Group 02</div><h3>NSCLC — Bayesian Prior Sensitivity Analysis</h3><div class="project-meta">R · Beta-Binomial · Normal-Normal · Monte Carlo · Prior sensitivity</div></div><div class="project-meta">Team project · Individual contribution: Part 4</div></div>
-      <div class="project-body">
-        <div>
-          <h4>Question</h4>
-          <p>RQ1: How does the proportion of squamous subtype differ across smoking-history groups among patients already diagnosed with non-small cell lung cancer? RQ2: What is the difference in mean diagnosis age between squamous and adenocarcinoma subtypes?</p>
-          <h4>Data</h4>
-          <p>The project uses the cBioPortal study <code>nsclc_tcga_broad_2016</code>, with 1,144 patients overall. RQ1 includes 1,087 patients with known smoking history and subtype; RQ2 includes 955 patients with known age and subtype. Each row represents one patient record. The cleaned analysis tables contain seven columns: patient ID, age, smoking history, smoking group, detailed cancer type, histological subtype and a squamous indicator.</p>
-          <h4>Method</h4>
-          <p>For RQ1, used independent Beta-Binomial models for subtype proportions and compared six Beta priors. For RQ2, used Normal-Normal models for mean age differences, comparing six Normal priors under a fixed-variance model and two grid-based Monte Carlo scenarios with unknown variance. The unknown-variance procedure is not MCMC.</p>
-          <h4>Main result</h4>
-          <p>Under the main Beta(1,1) prior, the posterior difference in squamous proportions between current and never smokers is about 30.09 percentage points (95% credible interval: 20.71 to 38.86). For age, the posterior mean difference (squamous minus adenocarcinoma) is about 1.793 years (95% credible interval: 0.615 to 2.971; posterior probability of a positive difference: 99.86%). Strong priors reduce the RQ1 difference, while the RQ2 estimate stays close to 1.8 years across the tested scenarios.</p>
-          <h4>What I learned</h4>
-          <p>Prior sensitivity is important: a small group can be influenced more strongly by a prior, changing the estimated size of a difference. I also learned to distinguish evidence about direction from evidence about practical magnitude, and not to interpret these observational comparisons as cancer risk or causation.</p>
-          <div class="links">
-            <a href="code/bayesian_part4/part4_priors_sensitivity.R" download>Download Part 4 R script ↓</a>
-            <a href="code/bayesian_part4_package.zip" download>Download R script, input data and results ↓</a>
-            <a href="code/bayesian_part4/RUN_VERIFICATION.txt" target="_blank" rel="noopener">Run verification ↗</a>
-            <a href="code/bayesian_part4/Part4_Results_Guide.pdf" target="_blank" rel="noopener">Results guide PDF ↗</a>
-            <a href="https://www.cbioportal.org/study/summary?id=nsclc_tcga_broad_2016" target="_blank" rel="noopener">cBioPortal study ↗</a>
-            <a href="https://www.cbioportal.org/study/clinicalData?id=nsclc_tcga_broad_2016" target="_blank" rel="noopener">Clinical data ↗</a>
-          </div>
-          <div class="team"><strong>Team credit — Group 02.</strong> My assigned contribution was Part 4: prior sensitivity analysis. The project README lists Malika (Part 1: EDA), Miras (Part 2: RQ1) and Raybek (Part 3: RQ2) as contributors; Bereket Kartbayev is credited in the README for requesting the group runner and checking data-redistribution terms.</div>
-          <p class="note">The original Part 4 script is packaged with both cleaned input CSVs, result tables, plots, session information and run-verification notes. Run it from the extracted folder with <code>Rscript part4_priors_sensitivity.R</code>; it uses base R only. The group-level verification file records 17/17 reported values matched in Posit Cloud on 30 November 2026. The separate full-group runner requires the complete <code>code/</code> folder described in its README. The project README records AI assistance used for code drafting/revision and report preparation.</p>
-        </div>
-        <div>
-          <figure class="plot"><img src="assets/bayesian_rq1_sensitivity.png" alt="Forest plot showing posterior differences between current and never smokers under six Beta priors; all credible intervals remain above zero."><figcaption>Key plot 1. RQ1: current minus never smoking-group posterior difference under six priors.</figcaption></figure>
-          <figure class="plot" style="margin-top:20px"><img src="assets/bayesian_rq2_sensitivity.png" alt="Forest plot showing posterior age differences between squamous and adenocarcinoma subtypes across eight prior and variance scenarios."><figcaption>Key plot 2. RQ2: posterior age difference under prior and variance sensitivity scenarios.</figcaption></figure>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section id="contact">
-    <div class="section-kicker">05 / Contact</div>
-    <h2>Connect</h2>
-    <p>For project code and updates, visit my GitHub profile.</p>
-    <div class="actions"><a class="btn primary" href="https://github.com/zhanibek-glitch" target="_blank" rel="noopener">GitHub profile ↗</a></div>
-    <p class="note">This portfolio version does not publish a phone number or personal email address.</p>
-  </section>
-</main>
-<footer class="footer">
-  <p><strong>Zhanibek Ilyassov</strong> · SDU University · Statistics and Data Science</p>
-  <p>Portfolio assembled with AI assistance for editing, documentation and file packaging. Original project sources, analytical roles and team contributions are linked or described above.</p>
-  <p>© 2026 · Built as a static HTML page for public hosting. No login is required once deployed.</p>
-</footer>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Trees and Random Forests: Classifying Breast Tumors | Zhanibek Ilyassov</title><meta name="description" content="Comparing a decision tree and a random forest for tumor classification.">
+<meta name="theme-color" content="#0e1623"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css"></head><body>
+<header class="site"><div class="wrap"><a class="brand" href="../../index.html">Zhanibek Ilyassov</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul><li><a href="../../index.html#about">About</a></li><li><a href="../../index.html#skills">Skills</a></li><li><a href="../../index.html#projects">Projects</a></li><li><a href="../../index.html#experience">Experience</a></li></ul></nav></div></header>
+<main class="wrap"><p class="crumb"><a href="../../index.html#projects">← All projects</a></p>
+<div class="page-head"><h1>Decision Trees and Random Forests: Classifying Breast Tumors</h1><p class="muted">Python · scikit-learn · pandas · Matplotlib</p><p><a class="btn primary" href="analysis.html">Open the notebook (web page)</a><a class="btn" href="analysis.ipynb">Notebook file (.ipynb)</a><a class="btn" href="README.md">README</a><a class="btn" href="data_source.md">Data source</a></p><div class="facts"><div class="fact"><b>95.6%</b><span>random forest test accuracy</span></div><div class="fact"><b>91.2%</b><span>decision tree test accuracy</span></div><div class="fact"><b>569</b><span>tumor samples, 30 features</span></div><div class="fact"><b>depth 3</b><span>best tree depth tested</span></div></div></div>
+<div class="layout"><nav class="toc" aria-label="On this page"><ul><li><a href="#question">Question</a></li><li><a href="#data">Data</a></li><li><a href="#method">Method</a></li><li><a href="#result">Main result</a></li><li><a href="#plot">Key plot</a></li><li><a href="#learned">What I learned</a></li><li><a href="#code">Code and reproducibility</a></li><li><a href="#team">Team contributions</a></li></ul></nav>
+<article>
+<section id="question"><h2>Question</h2><p>Can measurements of cell nuclei tell a malignant tumor from a benign one? And does a random forest, which combines many trees, work better than one decision tree? I also wanted to see when a deeper tree starts to overfit.</p></section>
+<section id="data"><h2>Data</h2><dl class="data"><dt>Dataset</dt><dd>Breast Cancer Wisconsin (Diagnostic), UCI repository (Street, Wolberg and Mangasarian, 1993). Loaded with <code>sklearn.datasets.load_breast_cancer()</code>, so no file download is needed. See <a href="data_source.md">data_source.md</a>.</dd>
+<dt>One row</dt><dd>One tumor sample, described by measurements from a digitized image of cell nuclei.</dd>
+<dt>Size</dt><dd>569 rows × 30 numeric features, no missing values. Split: 455 training and 114 test rows (the original and processed sizes differ only by this split).</dd>
+<dt>Target</dt><dd>Malignant (212 samples) or benign (357 samples).</dd>
+<dt>Important features</dt><dd>Size measures of the tumor (radius, perimeter, area) and how concave its outline is (“concave points”), each as a mean and a “worst” (largest) value.</dd></dl></section>
+<section id="method"><h2>Method</h2><ul><li><strong>Decision tree:</strong> a set of yes/no questions about the features. Each question is chosen to reduce <em>entropy</em> (how mixed the classes are) as much as possible. I also computed entropy and information gain by hand to check the idea.</li>
+<li><strong>Depth experiment:</strong> trees with maximum depth 1, 2, 3, 5, 10 and unlimited, to see overfitting (high training score, lower test score).</li>
+<li><strong>Random forest:</strong> 100 trees, each trained on a random resample of the training data and a random subset of features; their votes are combined.</li>
+<li><strong>Evaluation:</strong> stratified 80/20 split (<code>random_state=42</code>). Accuracy, and precision, recall and F1 for the malignant class, because missing a malignant tumor is the costly mistake.</li></ul></section>
+<section id="result"><h2>Main result</h2><p>On the 114 test samples the random forest reached 95.6% accuracy, against 91.2% for a single tree, with higher precision (95.1% vs 83.3%) and F1 (0.94 vs 0.89) for malignant tumors. The tree found slightly more malignant cases (recall 95.2% vs 92.9%).</p>
+<p>Very deep trees fit the training data perfectly (100%) but scored lower on the test set (91.2%) than a depth-3 tree (94.7%), which is overfitting. The forest relies most on “worst area” and “worst concave points”. With only 114 test samples, differences of a few cases can change these numbers, and the depth was compared on the test set itself.</p></section>
+<section id="plot"><h2>Key plot</h2><figure class="fig"><div class="plate"><img src="figures/model_comparison.png" alt="Grouped bar chart comparing decision tree and random forest on four metrics" loading="lazy"></div><figcaption><strong>Decision tree vs random forest on the test set.</strong> The forest is higher on accuracy, precision and F1; the tree is slightly higher on recall. Precision, recall and F1 are for the malignant class.</figcaption></figure><h3>More figures</h3><div class="grid figs"><figure class="fig"><div class="plate"><img src="figures/depth_vs_accuracy.png" alt="Line chart of training and test accuracy by maximum tree depth" loading="lazy"></div><figcaption><strong>Training and test accuracy by tree depth.</strong> Training accuracy keeps rising to 100%, while test accuracy peaks at depth 3 and then falls.</figcaption></figure><figure class="fig"><div class="plate"><img src="figures/feature_importance.png" alt="Bar chart of the ten most important features" loading="lazy"></div><figcaption><strong>Ten most important features of the random forest.</strong> Importance describes the model, not cause and effect; related features such as radius and area share importance.</figcaption></figure><figure class="fig"><div class="plate"><img src="figures/decision_tree.png" alt="Plot of the full decision tree" loading="lazy"></div><figcaption><strong>The fitted decision tree.</strong> The first question is “worst radius ≤ 16.8”. Open the image in a new tab to zoom in.</figcaption></figure></div></section>
+<section id="learned"><h2>What I learned</h2><!-- REVIEW: draft reflection written from the project's methods and results. Please edit so it reflects what you personally learned. -->
+<p>I learned that a deeper tree is not a better tree: it scored 100% on training data but lower on test data, while the random forest, which averages many trees, scored higher on the test set. I also learned that the choice of metric matters in medical problems, because recall and precision tell different stories.</p></section>
+<section id="code"><h2>Code and reproducibility</h2><ul class="plain"><li><a href="analysis.ipynb">analysis.ipynb</a>: Executed notebook</li><li><a href="analysis.html">analysis.html</a>: Notebook as web page</li><li><a href="requirements.txt">requirements.txt</a>: Dependencies</li><li><a href="data_source.md">data_source.md</a>: Data source</li></ul><h3>How to run</h3><pre><code>pip install -r requirements.txt
+jupyter nbconvert --to notebook --execute --inplace analysis.ipynb</code></pre><p><strong>Random seed and environment:</strong> <code>random_state=42</code> everywhere. The notebook was executed from top to bottom without errors (Python 3.12, scikit-learn 1.9.1); all numbers equal those of my submitted lab.</p></section>
+<section id="team"><h2>Team contributions</h2><p>Individual work (Machine Learning, Lab Work 13). For the portfolio I added saved figures and a metric comparison chart; the analysis and results are unchanged.</p></section>
+</article></div></main><footer><div class="wrap">© <span id="year">2026</span> Zhanibek Ilyassov. Built as a static site; all results come from the code linked on each project page.</div></footer>
+<script src="../../script.js"></script></body></html>
